@@ -1,0 +1,20 @@
+name: fashn-vton-studio
+
+services:
+  api:
+    build:
+      context: .
+    environment:
+      FASHN_WEIGHTS_DIR: /models/fashn-vton-1.5
+      FASHN_DEVICE: ${FASHN_DEVICE:-}
+      REQUEST_TIMEOUT_SECONDS: 7200
+      MAX_UPLOAD_MB: 25
+    ports:
+      - "8000:8000"
+    volumes:
+      - fashn_weights:/models/fashn-vton-1.5
+      - hf_cache:/models/huggingface
+
+volumes:
+  fashn_weights:
+  hf_cache:

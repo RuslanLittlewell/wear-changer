@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FASHN VTON Studio</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="studio">
+      <header class="topbar">
+        <div class="brand">
+          <span class="mark">F</span>
+          <div>
+            <p>FASHN VTON 1.5</p>
+            <h1>Virtual try-on studio</h1>
+          </div>
+        </div>
+        <div class="status-strip">
+          <span class="status" id="serviceStatus">API check</span>
+        </div>
+      </header>
+
+      <form class="workspace" id="tryOnForm">
+        <section class="inputs" aria-label="Input images">
+          <label class="dropzone subject" for="personImage">
+            <input id="personImage" name="person_image" type="file" accept="image/*" required />
+            <img id="personPreview" alt="" />
+            <span class="drop-content">
+              <strong>Subject</strong>
+              <small>Upload the person image</small>
+            </span>
+          </label>
+
+          <label class="dropzone garment" for="garmentImage">
+            <input id="garmentImage" name="garment_image" type="file" accept="image/*" required />
+            <img id="garmentPreview" alt="" />
+            <span class="drop-content">
+              <strong>Garment</strong>
+              <small>Flat-lay or model product shot</small>
+            </span>
+          </label>
+        </section>
+
+        <section class="result-panel" aria-live="polite">
+          <div class="result-toolbar">
+            <div>
+              <p>Output</p>
+              <h2>Generated look</h2>
+            </div>
+            <a id="downloadLink" class="ghost-button hidden" download="fashn-vton-result.png">Download</a>
+          </div>
+          <div class="result-stage" id="resultStage">
+            <p id="resultEmpty">Result preview will appear here.</p>
+            <img id="resultImage" alt="Generated try-on result" />
+          </div>
+          <pre id="errorBox" class="error hidden"></pre>
+        </section>
+
+        <aside class="settings" aria-label="Generation settings">
+          <div class="settings-head">
+            <p>Generation</p>
+            <h2>FASHN controls</h2>
+          </div>
+
+          <div class="field-grid">
+            <label class="field">
+              <span>Category</span>
+              <select id="categorySelect" name="category">
+                <option value="tops">Tops</option>
+                <option value="bottoms">Bottoms</option>
+                <option value="one-pieces">One-piece</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Garment photo</span>
+              <select id="garmentPhotoType" name="garment_photo_type">
+                <option value="flat-lay">Flat-lay</option>
+                <option value="model">On model</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="slider-field">
+            <label for="steps">Steps <b id="stepsValue">6</b></label>
+            <input id="steps" name="num_timesteps" type="range" min="4" max="12" step="1" value="6" />
+          </div>
+
+          <div class="field-grid">
+            <label class="field">
+              <span>Guidance</span>
+              <input id="guidance" name="guidance_scale" type="number" min="0" max="10" step="0.1" value="1.5" />
+            </label>
+
+            <label class="field">
+              <span>Seed</span>
+              <input id="seed" name="seed" type="number" min="0" max="2147483647" step="1" value="42" />
+            </label>
+          </div>
+
+          <label class="toggle">
+            <input id="segmentationFree" name="segmentation_free" type="checkbox" value="true" checked />
+            <span>Segmentation-free mode</span>
+          </label>
+
+          <button class="submit" type="submit" id="submitButton">
+            <span>Generate try-on</span>
+          </button>
+        </aside>
+      </form>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
